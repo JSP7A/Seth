@@ -233,10 +233,10 @@ export function renderApp(state: AppViewState) {
           </button>
           <div class="brand">
             <div class="brand-logo">
-              <img src=${basePath ? `${basePath}/favicon.svg` : "/favicon.svg"} alt="Seth" />
+            <img src=${basePath ? `${basePath}/favicon.png` : "/favicon.png"} alt="Seth" />
             </div>
             <div class="brand-text">
-              <div class="brand-title">OPENCLAW</div>
+              <div class="brand-title">Seth</div>
               <div class="brand-sub">Gateway Dashboard</div>
             </div>
           </div>
