@@ -102,29 +102,16 @@
 
 /* New messages indicator - floating pill above compose */
 .chat-new-messages {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  margin: 8px auto;
-  font-size: 13px;
-  font-family: var(--font-body);
-  color: var(--text);
-  background: var(--panel-strong);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  cursor: pointer;
-  white-space: nowrap;
-  z-index: 10;
-  transition:
-    background 150ms ease-out,
-    border-color 150ms ease-out;
+  background: rgba(46, 125, 50, 0.2) !important; /* Forest Green tint */
+  backdrop-filter: blur(8px);
+  color: #f7fafc;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
 .chat-new-messages:hover {
-  background: var(--panel);
-  border-color: var(--accent);
+  background: rgba(46, 125, 50, 0.4) !important; /* Brighter green on hover */
+  border-color: #2E7D32; /* Your Forest Green accent */
 }
 
 .chat-new-messages svg {
@@ -139,19 +126,23 @@
 }
 
 /* Chat compose - sticky at bottom */
+/* Update /* Update in ui/src/styles/chat/layout.css */
 .chat-compose {
   position: sticky;
-  bottom: 0;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: auto; /* Push to bottom of flex container */
-  padding: 12px 4px 4px;
-  background: linear-gradient(to bottom, transparent, var(--bg) 20%);
-  z-index: 10;
+  bottom: 12px;
+  margin: 0 12px 12px;
+  padding: 16px;
+  border-radius: 32px; /* Matches your custom design rounded corners */
+  
+  /* Porting your exact gradient logic */
+  background: radial-gradient(circle at 85% 50%, rgba(255, 120, 80, 0.2), rgba(180, 100, 255, 0.1)), rgba(255, 255, 255, 0.05) !important;
+  
+  /* Adding the glassmorphism from your .glass-panel class */
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
-
 /* Image attachments preview */
 .chat-attachments {
   display: inline-flex;
@@ -297,6 +288,13 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.45;
+
+  /* OVERRIDE WITH SETH THEME */
+  font-family: 'Crimson Pro', serif !important;
+  font-size: 16px !important; /* Slightly larger for that premium feel */
+  color: #f7fafc !important;
+  background: transparent !important; /* Let the parent .chat-compose gradient show through */
+  border: none !important;
 }
 
 .chat-compose__field textarea:disabled {
